@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7121
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.roofingcrewcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7121")
+  (:iri-base "https://itonami.cloud/ns/roofing-crew-coordination#")
+
+  (class :roofing-crew-coordination/RoofingJobSite
+    (:extends [:kotoba/Resource])
+    (:implements [:roofing-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :roofing-crew-coordination/entityId)
+    (:required [:roofing-crew-coordination/entityId :roofing-crew-coordination/siteCode :roofing-crew-coordination/siteAddress :roofing-crew-coordination/scheduledStartDate :roofing-crew-coordination/scheduledEndDate :roofing-crew-coordination/activeStatus :roofing-crew-coordination/roofAreaSquareMeters])
+    (:invariant "Any action proposal that attempts to finalize roofing-work-execution or override fall-protection judgment is a hard permanent block, never o")
+    (:meaning "Enforces that the coordination actor never finalizes roofing-work-execution decisions or overrides a site safety officer's fall-protection j"))
+
+  (class :roofing-crew-coordination/RoofingCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:roofing-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :roofing-crew-coordination/entityId)
+    (:required [:roofing-crew-coordination/entityId :roofing-crew-coordination/crewMemberId :roofing-crew-coordination/memberName :roofing-crew-coordination/certificationLevel :roofing-crew-coordination/fallProtectionCertified :roofing-crew-coordination/lastSafetyInspection])
+    (:invariant "A WorkRecordLog is valid only if governorApproved is true and loggedAt is a valid timestamp; no log entry may be modified after creation.")
+    (:meaning "Ensures all work record logs are immutable and governor-approved before being committed to the operational ledger."))
+
+  (class :roofing-crew-coordination/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:roofing-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :roofing-crew-coordination/entityId)
+    (:required [:roofing-crew-coordination/entityId :roofing-crew-coordination/flagId :roofing-crew-coordination/concernDescription :roofing-crew-coordination/severityLevel :roofing-crew-coordination/flaggedAt :roofing-crew-coordination/resolvedStatus])
+    (:invariant "A CrewScheduleSlot assignment is valid only if the assigned RoofingCrewMember has fallProtectionCertified equal to true and lastSafetyInspec")
+    (:meaning "Validates that any crew member assigned to a schedule slot holds current fall-protection certification."))
+
+  (class :roofing-crew-coordination/MaterialsOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:roofing-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :roofing-crew-coordination/entityId)
+    (:required [:roofing-crew-coordination/entityId :roofing-crew-coordination/orderNumber :roofing-crew-coordination/materialType :roofing-crew-coordination/quantityUnits :roofing-crew-coordination/estimatedDeliveryDate :roofing-crew-coordination/orderPlaced])
+    (:invariant "A RoofingJobSite transitions from scheduled to active only when all assigned CrewScheduleSlots are confirmed and no unresolved SafetyConcern")
+    (:meaning "Manages the lifecycle of a roofing job site from scheduling through active operations to closure."))
+
+  (class :roofing-crew-coordination/WorkRecordLog
+    (:extends [:kotoba/Resource])
+    (:implements [:roofing-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :roofing-crew-coordination/entityId)
+    (:required [:roofing-crew-coordination/entityId :roofing-crew-coordination/logEntryId :roofing-crew-coordination/activityDescription :roofing-crew-coordination/loggedAt :roofing-crew-coordination/loggedByActorId :roofing-crew-coordination/governorApproved])
+    (:invariant "A MaterialsOrder is valid only if orderedForJobSite has activeStatus equal to true and estimatedDeliveryDate falls within the job site's sch")
+    (:meaning "Coordinates materials orders to ensure supply continuity for active job sites without over-ordering or under-ordering."))
+
+  (class :roofing-crew-coordination/CrewScheduleSlot
+    (:extends [:kotoba/Resource])
+    (:implements [:roofing-crew-coordination/DomainGovernedArtifact])
+    (:primary-key :roofing-crew-coordination/entityId)
+    (:required [:roofing-crew-coordination/entityId :roofing-crew-coordination/slotId :roofing-crew-coordination/slotStart :roofing-crew-coordination/slotEnd :roofing-crew-coordination/slotAssigned :roofing-crew-coordination/overtimeHours])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A scheduled time slot assigning a roofing crew member to a specific job site for a defined work period."))
+
+  (relation :roofing-crew-coordination/siteHasCrewMembers
+    (:from :roofing-crew-coordination/RoofingJobSite)
+    (:to :roofing-crew-coordination/RoofingCrewMember)
+    (:foreign-key :roofing-crew-coordination/entityId))
+
+  (relation :roofing-crew-coordination/siteHasSafetyConcerns
+    (:from :roofing-crew-coordination/RoofingJobSite)
+    (:to :roofing-crew-coordination/SafetyConcernFlag)
+    (:foreign-key :roofing-crew-coordination/entityId))
+
+  (relation :roofing-crew-coordination/siteHasMaterialsOrders
+    (:from :roofing-crew-coordination/RoofingJobSite)
+    (:to :roofing-crew-coordination/MaterialsOrder)
+    (:foreign-key :roofing-crew-coordination/entityId))
+
+  (relation :roofing-crew-coordination/crewMemberHasScheduleSlots
+    (:from :roofing-crew-coordination/RoofingCrewMember)
+    (:to :roofing-crew-coordination/CrewScheduleSlot)
+    (:foreign-key :roofing-crew-coordination/entityId))
+
+  (relation :roofing-crew-coordination/siteHasWorkRecordLogs
+    (:from :roofing-crew-coordination/RoofingJobSite)
+    (:to :roofing-crew-coordination/WorkRecordLog)
+    (:foreign-key :roofing-crew-coordination/entityId))
+
+  (action :roofing-crew-coordination/flag-safety-concern
+    (:target :roofing-crew-coordination/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new safety concern flag on a job site, escalating to the site safety officer for review. The actor cannot override fall-protection judgments."))
+
+  (action :roofing-crew-coordination/assign-crew-to-slot
+    (:target :roofing-crew-coordination/CrewScheduleSlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a qualified roofing crew member to a specific schedule slot on a job site, validating fall-protection certification before assignment."))
+
+  (action :roofing-crew-coordination/place-materials-order
+    (:target :roofing-crew-coordination/MaterialsOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a materials order for roofing supplies needed at a job site, coordinating with supplier logistics."))
+
+  (action :roofing-crew-coordination/log-work-activity
+    (:target :roofing-crew-coordination/WorkRecordLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a work activity entry on a job site for audit trail purposes. The actor logs coordination activities only, never roofing-work-execution decisions."))
+
+  (action :roofing-crew-coordination/resolve-safety-concern
+    (:target :roofing-crew-coordination/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a safety concern flag as resolved after the site safety officer has reviewed and addressed the concern."))
+
+)

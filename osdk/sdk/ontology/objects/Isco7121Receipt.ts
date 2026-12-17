@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RoofingCrewMember } from './RoofingCrewMember.js';
-import type { SafetyConcernFlag } from './SafetyConcernFlag.js';
-import type { MaterialsOrder } from './MaterialsOrder.js';
-import type { WorkRecordLog } from './WorkRecordLog.js';
+import type { Isco7121SchemeEntry } from './Isco7121SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RoofingJobSite {
+export namespace Isco7121Receipt {
   export type PropertyKeys =
-    | 'activeStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'roofAreaSquareMeters'
-    | 'scheduledEndDate'
-    | 'scheduledStartDate'
-    | 'siteAddress'
-    | 'siteCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly crewMembers: RoofingCrewMember.ObjectSet;
-    readonly materialsOrders: MaterialsOrder.ObjectSet;
-    readonly safetyConcernFlags: SafetyConcernFlag.ObjectSet;
-    readonly workRecordLogs: WorkRecordLog.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7121SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace RoofingJobSite {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,33 +70,39 @@ export namespace RoofingJobSite {
     /**
      *   property status: active
      *
-     *   display name: 'RoofAreaSquareMeters'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly roofAreaSquareMeters: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEndDate'
+     *   display name: 'ReceiptId'
      */
-    readonly scheduledEndDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStartDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledStartDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteAddress'
+     *   display name: 'RootCid'
      */
-    readonly siteAddress: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteCode'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteCode: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace RoofingJobSite {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RoofingJobSite, RoofingJobSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7121Receipt, Isco7121Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RoofingJobSite.Props = keyof RoofingJobSite.Props,
-  > = $Osdk.Instance<RoofingJobSite, OPTIONS, K>;
+    K extends keyof Isco7121Receipt.Props = keyof Isco7121Receipt.Props,
+  > = $Osdk.Instance<Isco7121Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RoofingJobSite.Props = keyof RoofingJobSite.Props,
+    K extends keyof Isco7121Receipt.Props = keyof Isco7121Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RoofingJobSite extends $ObjectTypeDefinition {
+export interface Isco7121Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RoofingJobSite';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7121Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RoofingJobSite.ObjectSet;
-    props: RoofingJobSite.Props;
-    linksType: RoofingJobSite.Links;
-    strictProps: RoofingJobSite.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RoofingJobSite';
-    description: 'A physical roofing job site managed by the coordination actor, including scheduling windows, location, and current operational status.';
-    displayName: 'Roofing Job Site';
+    objectSet: Isco7121Receipt.ObjectSet;
+    props: Isco7121Receipt.Props;
+    linksType: Isco7121Receipt.Links;
+    strictProps: Isco7121Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7121Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7121.';
+    displayName: 'ISCO-7121 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,24 @@ export interface RoofingJobSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewMembers: $ObjectMetadata.Link<RoofingCrewMember, true>;
-      materialsOrders: $ObjectMetadata.Link<MaterialsOrder, true>;
-      safetyConcernFlags: $ObjectMetadata.Link<SafetyConcernFlag, true>;
-      workRecordLogs: $ObjectMetadata.Link<WorkRecordLog, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7121SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface RoofingJobSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,33 +205,39 @@ export interface RoofingJobSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RoofAreaSquareMeters'
+       *   display name: 'OntologyVerificationState'
        */
-      roofAreaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEndDate'
+       *   display name: 'ReceiptId'
        */
-      scheduledEndDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStartDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteAddress'
+       *   display name: 'RootCid'
        */
-      siteAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteCode'
+       *   display name: 'SchemeEntryId'
        */
-      siteCode: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface RoofingJobSite extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RoofingJobSite';
+    rid: 'ri.Isco7121Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RoofingJobSite = {
+export const Isco7121Receipt = {
   type: 'object',
-  apiName: 'RoofingJobSite',
+  apiName: 'Isco7121Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RoofingJobSite',
+    rid: 'ri.Isco7121Receipt',
   },
-} satisfies RoofingJobSite & { internalDoNotUseMetadata: { rid: string } } as RoofingJobSite;
+} satisfies Isco7121Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7121Receipt;

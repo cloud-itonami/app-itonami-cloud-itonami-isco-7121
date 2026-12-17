@@ -1,22 +1,16 @@
-export {
-  assignCrewToSlot,
-  flagSafetyConcern,
-  logWorkActivity,
-  placeMaterialsOrder,
-  resolveSafetyConcern,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CrewScheduleSlot,
-  MaterialsOrder,
-  RoofingCrewMember,
-  RoofingJobSite,
-  SafetyConcernFlag,
-  WorkRecordLog,
+  RepositoryAnchor,
+  Isco7121ConceptNode,
+  Isco7121CrosswalkEdge,
+  Isco7121Receipt,
+  Isco7121SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

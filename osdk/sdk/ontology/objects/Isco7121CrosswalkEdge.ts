@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RoofingCrewMember } from './RoofingCrewMember.js';
+import type { Isco7121ConceptNode } from './Isco7121ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CrewScheduleSlot {
+export namespace Isco7121CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'overtimeHours'
-    | 'slotAssigned'
-    | 'slotEnd'
-    | 'slotId'
-    | 'slotStart'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedCrewMember: $SingleLinkAccessor<RoofingCrewMember>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7121ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace CrewScheduleSlot {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace CrewScheduleSlot {
     /**
      *   property status: active
      *
-     *   display name: 'OvertimeHours'
+     *   display name: 'MappingRelation'
      */
-    readonly overtimeHours: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotAssigned'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly slotAssigned: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotEnd'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slotEnd: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly slotId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotStart'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly slotStart: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace CrewScheduleSlot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CrewScheduleSlot, CrewScheduleSlot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7121CrosswalkEdge, Isco7121CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewScheduleSlot.Props = keyof CrewScheduleSlot.Props,
-  > = $Osdk.Instance<CrewScheduleSlot, OPTIONS, K>;
+    K extends keyof Isco7121CrosswalkEdge.Props = keyof Isco7121CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7121CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewScheduleSlot.Props = keyof CrewScheduleSlot.Props,
+    K extends keyof Isco7121CrosswalkEdge.Props = keyof Isco7121CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CrewScheduleSlot extends $ObjectTypeDefinition {
+export interface Isco7121CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CrewScheduleSlot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7121CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CrewScheduleSlot.ObjectSet;
-    props: CrewScheduleSlot.Props;
-    linksType: CrewScheduleSlot.Links;
-    strictProps: CrewScheduleSlot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CrewScheduleSlot';
-    description: 'A scheduled time slot assigning a roofing crew member to a specific job site for a defined work period.';
-    displayName: 'Crew Schedule Slot';
+    objectSet: Isco7121CrosswalkEdge.ObjectSet;
+    props: Isco7121CrosswalkEdge.Props;
+    linksType: Isco7121CrosswalkEdge.Links;
+    strictProps: Isco7121CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7121CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7121 concepts to external registries.';
+    displayName: 'ISCO-7121 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface CrewScheduleSlot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCrewMember: $ObjectMetadata.Link<RoofingCrewMember, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7121ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface CrewScheduleSlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface CrewScheduleSlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OvertimeHours'
+       *   display name: 'MappingRelation'
        */
-      overtimeHours: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotAssigned'
+       *   display name: 'OntologyVerificationState'
        */
-      slotAssigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotEnd'
+       *   display name: 'RepositoryAnchorId'
        */
-      slotEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotId'
+       *   display name: 'TargetConceptCode'
        */
-      slotId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotStart'
+       *   display name: 'TargetSchemeCode'
        */
-      slotStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface CrewScheduleSlot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CrewScheduleSlot';
+    rid: 'ri.Isco7121CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CrewScheduleSlot = {
+export const Isco7121CrosswalkEdge = {
   type: 'object',
-  apiName: 'CrewScheduleSlot',
+  apiName: 'Isco7121CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CrewScheduleSlot',
+    rid: 'ri.Isco7121CrosswalkEdge',
   },
-} satisfies CrewScheduleSlot & { internalDoNotUseMetadata: { rid: string } } as CrewScheduleSlot;
+} satisfies Isco7121CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7121CrosswalkEdge;

@@ -1,5 +1,3 @@
-export { assignCrewToSlot } from './actions/assignCrewToSlot.js';
-export { flagSafetyConcern } from './actions/flagSafetyConcern.js';
-export { logWorkActivity } from './actions/logWorkActivity.js';
-export { placeMaterialsOrder } from './actions/placeMaterialsOrder.js';
-export { resolveSafetyConcern } from './actions/resolveSafetyConcern.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
